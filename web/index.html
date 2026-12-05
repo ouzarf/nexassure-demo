@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NexAssure · Démo</title><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js"></script><script defer src="config.js"></script><script defer src="app.js"></script></head><body><main>
+<header><p>ETHEREUM SEPOLIA · SIMULATION</p><h1>NexAssure</h1><p>Assurance paramétrique de démonstration : retard de vol fictif.</p><button id="theme">Thème clair / sombre</button></header>
+<p class="notice">ETH de test uniquement. L’administrateur saisit la mesure simulée. Cette application n’est pas une assurance réelle.</p>
+<section><h2>Vue publique</h2><p id="summary">Chargement…</p><button id="refresh">Actualiser</button></section>
+<section><h2>Portefeuille</h2><button id="connect">Connecter MetaMask</button> <button id="disconnect">Déconnecter de la page</button><p id="wallet">Lecture publique sans wallet</p><p id="feedback" role="status"></p><a id="tx" hidden rel="noopener noreferrer" target="_blank">Voir la transaction</a></section>
+<section id="client" hidden><h2>Espace client</h2><p id="policy"></p><button id="subscribe">Souscrire et payer la prime</button> <button id="claim">Retirer mon indemnité</button></section>
+<section id="admin" hidden><h2>Administration</h2>
+<form id="fund"><label>Approvisionner la réserve (ETH)<input name="amount" required inputmode="decimal"></label><button>Approvisionner</button></form>
+<form id="resolve"><label>Retard simulé en minutes<input name="minutes" required type="number" min="0" step="1"></label><button>Clôturer et appliquer le seuil</button></form>
+<form id="surplus"><label>Retirer le surplus (ETH)<input name="amount" required inputmode="decimal"></label><button>Retirer le surplus</button></form>
+<h3>Assurés inscrits</h3><button id="list">Afficher les 20 derniers</button><ol id="subscribers"></ol></section>
+<section><h2>Historique blockchain</h2><button id="history">Lire les événements</button> <button id="older" hidden>Blocs précédents</button><p id="range"></p><ol id="events"></ol></section>
+<section><h2>Questions fréquentes</h2><details><summary>Qui décide du retard ?</summary>L’administrateur joue le rôle d’un oracle simulé.</details><details><summary>Comment suis-je payé ?</summary>Si le seuil est atteint, chaque assuré retire sa propre indemnité. Sinon, aucune indemnité ni aucun remboursement de prime.</details></section>
+</main></body></html>
